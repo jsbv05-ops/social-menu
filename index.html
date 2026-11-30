@@ -312,7 +312,7 @@ const CARTA = {
       {id:"arepa",name:"Arepa mixta",price:5000,t:["salado","llenar"]}]}
   ],
   postres:[{items:[
-    {id:"socialmm",name:"Social Cream de M&M's",price:8000,badge:"De la casa",t:["postre","postrefrio"]},
+    {id:"socialmm",off:true,name:"Social Cream de M&M's",price:8000,badge:"De la casa",t:["postre","postrefrio"]},
     {id:"socialoro",name:"Social Cream de Oro",price:8000,badge:"De la casa",t:["postre","postrefrio"]},
     {id:"torta",name:"Torta del día",price:8000,d:"Pregunta en barra cuál hay hoy.",t:["postre","horno"]},
     {id:"helado",name:"Vaso de helado",price:5000,t:["postre","postrefrio"]}
@@ -369,6 +369,8 @@ const FLAVORS = {dulce:"Dulce",acido:"Ácido",amargo:"Amargo",salado:"Salado",cr
 /* ========================================================= */
 const $ = s => document.querySelector(s);
 const fmt = n => "$" + n.toLocaleString("es-CO");
+/* Productos apagados (off:true) no se muestran en la carta */
+Object.values(CARTA).forEach(gs => gs.forEach(g => g.items = g.items.filter(i => !i.off)));
 const ALL = {};
 COCTELES.forEach(c => ALL[c.id] = {...c, cat:"cocteles", t:[...c.t,"coctel","alcohol","frio"]});
 Object.entries(CARTA).forEach(([cat, groups]) => groups.forEach(g => g.items.forEach(i => ALL[i.id] = {...i, cat, t:i.t||[]})));
